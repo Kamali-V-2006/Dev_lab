@@ -1,0 +1,76 @@
+# Load necessary libraries
+library(ggplot2)
+library(dplyr)
+
+# Create a simple dataset (with a possible NA or duplicate example for cleaning)
+data <- data.frame(
+  Name = c("A", "B", "C", "D", "E", "E"),   # duplicate 'E'
+  Age = c(21, 25, 30, 28, NA, 22),          # missing Age
+  Marks = c(85, 90, 78, 88, 95, 95)         # duplicate '95'
+)
+
+# -----------------------------
+# 🔹 Data Cleaning Steps
+# -----------------------------
+
+# 1. Check for missing values
+print("Missing values per column:")
+print(colSums(is.na(data)))
+
+# 2. Remove rows with missing values
+data <- na.omit(data)
+
+# 3. Remove duplicates (if any)
+data <- distinct(data)
+
+# 4. Rename columns for consistency (optional)
+colnames(data) <- c("Name", "Age", "Marks")
+
+# 5. Handle outliers (example: filter out Marks < 0 or > 100)
+data <- data %>% filter(Marks >= 0 & Marks <= 100)
+
+# -----------------------------
+# ✅ Cleaned Data Ready
+# -----------------------------
+
+# Display the cleaned dataset
+print("Cleaned Dataset:")
+print(data)
+
+# Summary statistics
+print("Summary of Cleaned Dataset:")
+print(summary(data))
+
+# Mean of marks
+mean_marks <- mean(data$Marks)
+print(paste("Mean Marks:", mean_marks))
+
+# -----------------------------
+# 📊 Visualizations
+# -----------------------------
+
+# Visualization 1: Bar chart of Marks
+ggplot(data, aes(x=Name, y=Marks, fill=Name)) +
+  geom_bar(stat="identity") +
+  ggtitle("Bar Chart of Student Marks (Cleaned Data)")
+
+# Visualization 2: Scatter plot of Age vs Marks
+ggplot(data, aes(x=Age, y=Marks, color=Name)) +
+  geom_point(size=4) +
+  ggtitle("Scatter Plot of Age vs Marks (Cleaned Data)")
+
+# Visualization 3: Histogram of Marks
+ggplot(data, aes(x=Marks, fill=Name)) +
+  geom_histogram(binwidth=5, color="black", alpha=0.7) +
+  ggtitle("Histogram of Student Marks")
+
+# Visualization 4: Boxplot of Marks by Name
+ggplot(data, aes(x=Name, y=Marks, fill=Name)) +
+  geom_boxplot() +
+  ggtitle("Boxplot of Marks by Student")
+
+# Visualization 5: Line Chart of Age vs Marks
+ggplot(data, aes(x=Age, y=Marks, group=1)) +
+  geom_line(color="blue", size=1) +
+  geom_point(size=3, color="red") +
+  ggtitle("Line Chart of Age vs Marks")
