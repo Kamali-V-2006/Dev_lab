@@ -1,0 +1,70 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# ---------------- NumPy ----------------
+a = np.array([1, 2, 3, 4, 5])
+b = np.array([6, 7, 8, 9, 10])
+
+print("Array a:", a)
+print("Array b:", b)
+print("a+b:", a + b)        # addition
+print("a*b:", a * b)        # multiplication
+print("Mean of a:", np.mean(a))
+print("Max of b:", np.max(b))
+a_reshape = a.reshape(5,1)
+print(a_reshape)
+
+# ---------------- Pandas ----------------
+data1 = {"ID": [1, 2, 3], "Name": ["A", "B", "C"]}
+data2 = {"ID": [1, 2, 4], "Marks": [85, 90, 75]}
+
+df1 = pd.DataFrame(data1)
+df2 = pd.DataFrame(data2)
+
+print("\nDataFrame 1:\n", df1)
+print("\nDataFrame 2:\n", df2)
+
+merged = pd.merge(df1, df2, on="ID", how="outer")
+print("\nMerged DataFrame:\n", merged)
+concatenate = pd.concat([df1,df2],axis=0,ignore_index=True)
+print(concatenate)
+
+# ---------------- Matplotlib ----------------
+x = [1, 2, 3, 4, 5]
+y = [10, 8, 6, 4, 2]
+
+plt.figure(figsize=(10,8))
+
+# Line Plot
+plt.subplot(2,3,1)
+plt.plot(x, y, marker='o')
+plt.title("Line")
+
+# Bar Plot
+plt.subplot(2,3,2)
+plt.bar(x, y)
+plt.title("Bar")
+
+# Histogram
+plt.subplot(2,3,3)
+plt.hist(y)
+plt.title("Histogram")
+
+# Scatter Plot
+plt.subplot(2,3,4)
+plt.scatter(x, y, color='red')
+plt.title("Scatter")
+
+# Pie Chart
+plt.subplot(2,3,5)
+plt.pie([30, 20, 50], labels=["A","B","C"], autopct="%1.0f%%")
+plt.title("Pie")
+
+# Box Plot
+plt.subplot(2,3,6)
+plt.boxplot(y)
+plt.title("Box")
+
+plt.tight_layout()
+plt.show()
